@@ -1,9 +1,20 @@
-import React from "react";
-import ReactDOM from "react-dom";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
 import App from "./App";
 
-it("renders without crashing", () => {
+globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+
+it("renders without crashing", async () => {
   const div = document.createElement("div");
-  ReactDOM.render(<App />, div);
-  ReactDOM.unmountComponentAtNode(div);
+  const root = createRoot(div);
+
+  await act(async () => {
+    root.render(<App />);
+  });
+
+  expect(div.textContent).toContain("Enviar");
+
+  await act(async () => {
+    root.unmount();
+  });
 });
